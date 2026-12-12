@@ -222,3 +222,31 @@ for q in questions:
 #
 # LLM-as-a-judge uses another AI model to evaluate responses.
 # It helps assess answer quality beyond simple right-or-wrong checks.
+
+# --- Week 6 Additional Reflections ---
+
+# Concepts Q3: RAG Pipeline Step Descriptions
+# 1. Extract text: Read the contents of the source documents.
+# 2. Split text into chunks: Divide long documents into smaller sections.
+# 3. Convert chunks into embeddings: Turn each chunk into a numerical representation of its meaning.
+# 4. Receive the user's query: Accept the question being asked.
+# 5. Embed the user's query: Convert the question into a numerical representation.
+# 6. Retrieve relevant chunks: Find the chunks most closely related to the query.
+# 7. Inject retrieved chunks into the prompt: Give the LLM relevant information as context.
+# 8. Generate a response: Use the question and retrieved context to produce an answer.
+
+# LlamaIndex Q3: Failure Reflection
+# I chose the office lunch menu question because this information
+# may not be included in the BrightLeaf documents.
+# The OpenAI API returned a 429 error because no API credits remained.
+# I could not observe the response, so I cannot confirm whether
+# the model guessed or recognized that information was missing.
+# To improve the system, I would add a similarity-score threshold
+# and instruct the assistant not to guess when the sources
+# do not contain enough information.
+
+# LlamaIndex Q4: Evaluation Reflection
+# The 429 error also prevented the evaluator calls from completing,
+# so I could not obtain or compare actual scores.
+# A response supported by the documents should receive stronger
+# faithfulness and relevancy scores than an unsupported response.
