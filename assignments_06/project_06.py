@@ -74,12 +74,15 @@ for i, node in enumerate(failure_response.source_nodes, start=1):
     print("Score:", node.score)
     print("Retrieved text:", node.node.get_content())
 
-# The documents do not contain exact revenue or profit figures.
-# The retriever may return unrelated information, showing how RAG
-# can struggle when the source documents do not contain the answer.
+
+# Step 5 Reflection
+# I chose this question because the Groundwork documents do not include annual revenue or profit-margin figures.
+# The expected failure is missing source information. The retriever may return the closest available chunks even when they do not answer the question, and the model may still try to generate an answer without evidence.
+# I could not observe the actual response or its tone because my Week 6 API requests were blocked by a 429 error stating that no API credits remained.
+# I cannot honestly say whether the model sounded confident or uncertain without a successful run. This shows why AI responses must be checked against retrieved sources instead of trusted because they sound convincing.
+# To improve the system, I would add a minimum similarity-score threshold and instruct the assistant to say it cannot find the answer when the retrieved chunks do not support it. I would also add verified financial documents if Groundwork needs to answer financial questions.
 
 # Step 6: Final Reflection
-# LlamaIndex requires fewer lines than building a RAG pipeline manually
-# because it handles document loading, embeddings, indexing, and retrieval.
-# Another use case would be a school answering questions using its handbooks and policies.
-# RAG can fail when documents are missing, outdated, or irrelevant to the question.
+# The project uses about 47 executable lines for setup, document loading, indexing, querying, and testing a failure case. LlamaIndex handles chunking, embeddings, indexing, and retrieval through framework calls. Building those steps manually, like the keyword RAG function, requires additional code for tokenizing text, removing stopwords, scoring overlaps, sorting matches, and selecting results. This shows that a framework reduces repetitive work and lets developers focus on the application.
+# Another useful use case would be a school assistant that answers questions using student handbooks, attendance rules, and school policies.
+# One failure RAG cannot fully prevent is inaccurate or outdated source material. Even if retrieval selects the relevant passage, the answer can still be wrong if the source itself is wrong or the model misinterprets it.
