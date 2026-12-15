@@ -98,7 +98,7 @@ def make_api_request(messages, tools):
     except Exception as error:
         error_text = str(error).lower()
 
-        if "429" in error_text or "insufficient_quota" in error_text:
+        if "g9" in error_text or "insufficient_quota" in error_text:
             API_DISABLED = True
 
         return None, str(error)
@@ -421,7 +421,7 @@ if SMOLAGENTS_AVAILABLE:
             Dictionary containing correlation and p-value.
         """
         return csv_manager.compute_correlation(col1, col2)
-
+   
     @tool
     def plot_scatter(x_col: str, y_col: str) -> dict:
         """
