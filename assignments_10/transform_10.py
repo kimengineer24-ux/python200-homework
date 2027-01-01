@@ -164,6 +164,7 @@ def load(records):
 
 # Step 5: Verify
 def verify():
+    
     client = get_client()
 
     rows = client.table("weather_enriched").select(
@@ -181,6 +182,24 @@ def verify():
 
 
 # Step 7: Prefect Orchestration
+# Step 5: Verify Summary Evaluation
+# The January 1 summary clearly recommends running and
+# agrees with the classifier's prediction.
+# The January 3 summary recommends skipping running but
+# does not explain which weather conditions influenced
+# the decision. Both are fallback summaries because the
+# OpenAI API had insufficient credits.
+
+# Step 8: Reflection
+# 1. A model trained on one city's weather may perform
+# differently in another city with a different climate.
+# Testing it with local data would help evaluate accuracy.
+# 2. The LLM should not override the classifier's prediction.
+# Its purpose is to explain the recommendation clearly.
+# 3. At 50,000 records, my main concern would be API costs,
+# rate limits, and processing time. Incremental processing
+# and batching could help manage these challenges.
+
 @flow(log_prints=True)
 def weather_transform():
     records = read()
