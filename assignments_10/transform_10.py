@@ -1,3 +1,4 @@
+# Video demonstration: https://drive.google.com/file/d/1De6eFN737vw29NurqxiV7VFWTjdVGGn3/view?usp=sharing
 # Week 10: Double-Transform Pipeline
 
 import os
