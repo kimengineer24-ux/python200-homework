@@ -1,5 +1,8 @@
-# Week 9 Project: Extract + Load Pipeline
+# Week 9 Project Video:
+# https://drive.google.com/file/d/1xCMSQSEzH8UQdUn4UHWZAnJjvM_i7W1x/view?usp=sharing
+# # Week 9 Project: Extract + Load Pipeline
 # City: Atlanta, Georgia
+
 
 import requests
 from warmup_09 import get_client
